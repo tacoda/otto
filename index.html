@@ -1,251 +1,1134 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Otto</title>
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css"
-            referrerpolicy="no-referrer"
-        />
-        <script>
-            require("@tailwindcss/forms");
-        </script>
-    </head>
-    <body>
-        <div class="bg-gray-900">
-            <!-- Header -->
-            <header class="absolute inset-x-0 top-0 z-50">
-                <nav
-                    class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8"
-                    aria-label="Global"
-                >
-                    <div class="flex lg:flex-1">
-                        <a href="/otto/" class="-m-1.5 p-1.5 text-xl"> 🤖 </a>
-                    </div>
-                    <div class="flex lg:flex-1 justify-center">
-                        <a
-                            href="/otto/guide/"
-                            class="text-gray-400 hover:text-gray-300 flex items-center gap-2"
-                        >
-                            Guide
-                        </a>
-                    </div>
-                    <div class="flex lg:flex-1 justify-end">
-                        <a
-                            href="https://github.com/tacoda/otto"
-                            class="text-gray-400 hover:text-gray-300 flex items-center gap-2"
-                        >
-                            <span class="sr-only">GitHub</span>
-                            <svg
-                                class="w-6 h-6"
-                                fill="currentColor"
-                                viewBox="0 0 24 24"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
-                        </a>
-                    </div>
-                </nav>
-            </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otto: AsciiDoc static site generator</title>
+<meta name="description" content="Otto is an AsciiDoc-powered static site generator with Jekyll-style conventions: layouts, includes, data files, posts, drafts, permalinks, and custom collections. Install the ottogen gem. Requires Ruby 3.0 or newer.">
+<link rel="canonical" href="https://www.tacoda.dev/otto/">
 
-            <main class="relative isolate">
-                <!-- Background -->
-                <div
-                    class="absolute inset-x-0 top-4 -z-10 flex transform-gpu justify-center overflow-hidden blur-3xl"
-                    aria-hidden="true"
-                >
-                    <div
-                        class="aspect-[1108/632] w-[69.25rem] flex-none bg-gradient-to-r from-[#80caff] to-[#4f46e5] opacity-25"
-                        style="
-                            clip-path: polygon(
-                                73.6% 51.7%,
-                                91.7% 11.8%,
-                                100% 46.4%,
-                                97.4% 82.2%,
-                                92.5% 84.9%,
-                                75.7% 64%,
-                                55.3% 47.5%,
-                                46.5% 49.4%,
-                                45% 62.9%,
-                                50.3% 87.2%,
-                                21.3% 64.1%,
-                                0.1% 100%,
-                                5.4% 51.1%,
-                                21.4% 63.9%,
-                                58.9% 0.2%,
-                                73.6% 51.7%
-                            );
-                        "
-                    ></div>
-                </div>
+<!-- voice-register: informational -->
+<!-- voice-english: ste -->
+<meta name="voice-register" content="informational">
+<meta name="voice-english" content="ste">
+<meta name="voice-first-person" content="exempt: reference documentation, every fact comes from the README, the gemspec, or the CLI source, not from me">
 
-                <!-- Header section -->
-                <div class="px-6 pt-14 lg:px-8">
-                    <div class="mx-auto max-w-2xl pt-24 text-center sm:pt-40">
-                        <h1
-                            class="text-5xl font-semibold tracking-tight text-white sm:text-7xl"
-                        >
-                            Otto-matically build sites with Otto!
-                        </h1>
-                        <p
-                            class="mt-8 text-pretty text-lg font-medium text-gray-400 sm:text-xl/8"
-                        >
-                            Create static sites quickly and easily.
-                        </p>
-                    </div>
-                </div>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tacoda.dev/otto/">
+<meta property="og:title" content="Otto: AsciiDoc static site generator">
+<meta property="og:description" content="AsciiDoc-powered static site generator with Jekyll-style conventions: layouts, includes, data files, posts, drafts, permalinks, and custom collections.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Otto: AsciiDoc static site generator">
+<meta name="twitter:description" content="AsciiDoc-powered static site generator with Jekyll-style conventions: layouts, includes, data files, posts, drafts, permalinks, and custom collections.">
+<meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171715" media="(prefers-color-scheme: dark)">
 
-                <!-- Image section -->
-                <div class="mt-32 sm:mt-40 xl:mx-auto xl:max-w-7xl xl:px-8">
-                    <img
-                        src="/otto/robot.jpg"
-                        alt=""
-                        class="aspect-[9/4] w-full object-cover xl:rounded-3xl"
-                    />
-                </div>
+<script>
+  /* Set the stored theme before first paint so the page never flashes. */
+  try {
+    var t = localStorage.getItem("otto-theme");
+    if (t === "light" || t === "dark") {
+      document.documentElement.setAttribute("data-theme", t);
+    }
+  } catch (e) { /* storage blocked; fall back to prefers-color-scheme */ }
+</script>
 
-                <!-- Quickstart section -->
-                <div
-                    class="flex flex-col mt-48 items-center justify-center min-h-screen bg-gray-100 px-4"
-                >
-                    <div class="mx-auto text-center mb-16">
-                        <h1
-                            class="text-5xl font-semibold tracking-tight text-gray-900 sm:text-7xl"
-                        >
-                            Quickstart
-                        </h1>
-                    </div>
-                    <div
-                        class="max-w-md w-full bg-gray-800 text-white rounded-lg shadow-lg p-6"
-                    >
-                        <pre
-                            class="bg-gray-900 text-gray-300 rounded-lg p-4 overflow-auto"
-                        >
-<code class="block text-sm">gem install ottogen</code>
-<code class="block text-sm">mkdir mysite && cd mysite</code>
-<code class="block text-sm">otto init</code>
-<code class="block text-sm">otto build</code>
-<code class="block text-sm">otto serve</code></pre>
-                    </div>
-                    <div class="mx-auto text-center mt-12">
-                        <a
-                            href="/otto/guide/"
-                            class="text-indigo-600 hover:text-indigo-500 text-lg font-semibold"
-                        >
-                            Read the guide &rarr;
-                        </a>
-                    </div>
-                </div>
+<style>
+/* ── Tokens ────────────────────────────────────────────────────────────────
+   Palette: mint green primary, neutral-to-faintly-warm grey neutrals, and one
+   warm rose as the complement. The greys sit at hue 42-48deg on purpose: a
+   blue-tinted ramp would read as a sibling of the gauge page, which is
+   light + blue-grey + forest green.
 
-                <!-- Features section -->
-                <div
-                    class="mx-auto mt-24 pb-24 max-w-7xl px-6 sm:mt-40 lg:px-8"
-                >
-                    <div class="mx-auto max-w-2xl lg:mx-0">
-                        <h2
-                            class="text-pretty text-4xl font-semibold tracking-tight text-white sm:text-5xl"
-                        >
-                            Core Features
-                        </h2>
-                        <p class="mt-6 text-lg/8 text-gray-300">
-                            Features built to put you in control.
-                        </p>
-                    </div>
-                    <dl
-                        class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 text-base/7 text-gray-300 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3 lg:gap-x-16"
-                    >
-                        <div class="relative pl-9">
-                            <dt class="font-semibold text-white">
-                                <svg
-                                    class="absolute left-1 top-1 w-5 h-5 text-indigo-500"
-                                    viewBox="0 0 20 20"
-                                    fill="currentColor"
-                                    aria-hidden="true"
-                                    data-slot="icon"
-                                >
-                                    <path
-                                        fill-rule="evenodd"
-                                        d="M9.664 1.319a.75.75 0 0 1 .672 0 41.059 41.059 0 0 1 8.198 5.424.75.75 0 0 1-.254 1.285 31.372 31.372 0 0 0-7.86 3.83.75.75 0 0 1-.84 0 31.508 31.508 0 0 0-2.08-1.287V9.394c0-.244.116-.463.302-.592a35.504 35.504 0 0 1 3.305-2.033.75.75 0 0 0-.714-1.319 37 37 0 0 0-3.446 2.12A2.216 2.216 0 0 0 6 9.393v.38a31.293 31.293 0 0 0-4.28-1.746.75.75 0 0 1-.254-1.285 41.059 41.059 0 0 1 8.198-5.424ZM6 11.459a29.848 29.848 0 0 0-2.455-1.158 41.029 41.029 0 0 0-.39 3.114.75.75 0 0 0 .419.74c.528.256 1.046.53 1.554.82-.21.324-.455.63-.739.914a.75.75 0 1 0 1.06 1.06c.37-.369.69-.77.96-1.193a26.61 26.61 0 0 1 3.095 2.348.75.75 0 0 0 .992 0 26.547 26.547 0 0 1 5.93-3.95.75.75 0 0 0 .42-.739 41.053 41.053 0 0 0-.39-3.114 29.925 29.925 0 0 0-5.199 2.801 2.25 2.25 0 0 1-2.514 0c-.41-.275-.826-.541-1.25-.797a6.985 6.985 0 0 1-1.084 3.45 26.503 26.503 0 0 0-1.281-.78A5.487 5.487 0 0 0 6 12v-.54Z"
-                                        clip-rule="evenodd"
-                                    />
-                                </svg>
-                                AsciiDoc
-                            </dt>
-                            <dd class="inline">
-                                Uses AsciiDoc markup for generating HTML.
-                            </dd>
-                        </div>
-                        <div class="relative pl-9">
-                            <dt class="font-semibold text-white">
-                                <svg
-                                    class="absolute left-1 top-1 w-5 h-5 text-indigo-500"
-                                    viewBox="0 0 20 20"
-                                    fill="currentColor"
-                                    aria-hidden="true"
-                                    data-slot="icon"
-                                >
-                                    <path
-                                        d="M15.98 1.804a1 1 0 0 0-1.96 0l-.24 1.192a1 1 0 0 1-.784.785l-1.192.238a1 1 0 0 0 0 1.962l1.192.238a1 1 0 0 1 .785.785l.238 1.192a1 1 0 0 0 1.962 0l.238-1.192a1 1 0 0 1 .785-.785l1.192-.238a1 1 0 0 0 0-1.962l-1.192-.238a1 1 0 0 1-.785-.785l-.238-1.192ZM6.949 5.684a1 1 0 0 0-1.898 0l-.683 2.051a1 1 0 0 1-.633.633l-2.051.683a1 1 0 0 0 0 1.898l2.051.684a1 1 0 0 1 .633.632l.683 2.051a1 1 0 0 0 1.898 0l.683-2.051a1 1 0 0 1 .633-.633l2.051-.683a1 1 0 0 0 0-1.898l-2.051-.683a1 1 0 0 1-.633-.633L6.95 5.684ZM13.949 13.684a1 1 0 0 0-1.898 0l-.184.551a1 1 0 0 1-.632.633l-.551.183a1 1 0 0 0 0 1.898l.551.183a1 1 0 0 1 .633.633l.183.551a1 1 0 0 0 1.898 0l.184-.551a1 1 0 0 1 .632-.633l.551-.183a1 1 0 0 0 0-1.898l-.551-.184a1 1 0 0 1-.633-.632l-.183-.551Z"
-                                    />
-                                </svg>
-                                Simple Binary
-                            </dt>
-                            <dd class="inline">
-                                Less to learn and simpler usage.
-                            </dd>
-                        </div>
-                        <div class="relative pl-9">
-                            <dt class="font-semibold text-white">
-                                <svg
-                                    class="absolute left-1 top-1 w-5 h-5 text-indigo-500"
-                                    viewBox="0 0 20 20"
-                                    fill="currentColor"
-                                    aria-hidden="true"
-                                    data-slot="icon"
-                                >
-                                    <path
-                                        fill-rule="evenodd"
-                                        d="M4.606 12.97a.75.75 0 0 1-.134 1.051 2.494 2.494 0 0 0-.93 2.437 2.494 2.494 0 0 0 2.437-.93.75.75 0 1 1 1.186.918 3.995 3.995 0 0 1-4.482 1.332.75.75 0 0 1-.461-.461 3.994 3.994 0 0 1 1.332-4.482.75.75 0 0 1 1.052.134Z"
-                                        clip-rule="evenodd"
-                                    />
-                                    <path
-                                        fill-rule="evenodd"
-                                        d="M5.752 12A13.07 13.07 0 0 0 8 14.248v4.002c0 .414.336.75.75.75a5 5 0 0 0 4.797-6.414 12.984 12.984 0 0 0 5.45-10.848.75.75 0 0 0-.735-.735 12.984 12.984 0 0 0-10.849 5.45A5 5 0 0 0 1 11.25c.001.414.337.75.751.75h4.002ZM13 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"
-                                        clip-rule="evenodd"
-                                    />
-                                </svg>
-                                Built-in Server
-                            </dt>
-                            <dd class="inline">
-                                Otto-matically rebuild the site when assets
-                                change.
-                            </dd>
-                        </div>
-                        <!-- <svg class="absolute left-1 top-1 size-5 text-indigo-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
-                <path fill-rule="evenodd" d="M9.664 1.319a.75.75 0 0 1 .672 0 41.059 41.059 0 0 1 8.198 5.424.75.75 0 0 1-.254 1.285 31.372 31.372 0 0 0-7.86 3.83.75.75 0 0 1-.84 0 31.508 31.508 0 0 0-2.08-1.287V9.394c0-.244.116-.463.302-.592a35.504 35.504 0 0 1 3.305-2.033.75.75 0 0 0-.714-1.319 37 37 0 0 0-3.446 2.12A2.216 2.216 0 0 0 6 9.393v.38a31.293 31.293 0 0 0-4.28-1.746.75.75 0 0 1-.254-1.285 41.059 41.059 0 0 1 8.198-5.424ZM6 11.459a29.848 29.848 0 0 0-2.455-1.158 41.029 41.029 0 0 0-.39 3.114.75.75 0 0 0 .419.74c.528.256 1.046.53 1.554.82-.21.324-.455.63-.739.914a.75.75 0 1 0 1.06 1.06c.37-.369.69-.77.96-1.193a26.61 26.61 0 0 1 3.095 2.348.75.75 0 0 0 .992 0 26.547 26.547 0 0 1 5.93-3.95.75.75 0 0 0 .42-.739 41.053 41.053 0 0 0-.39-3.114 29.925 29.925 0 0 0-5.199 2.801 2.25 2.25 0 0 1-2.514 0c-.41-.275-.826-.541-1.25-.797a6.985 6.985 0 0 1-1.084 3.45 26.503 26.503 0 0 0-1.281-.78A5.487 5.487 0 0 0 6 12v-.54Z" clip-rule="evenodd" />
-              </svg>
+   Signals. LETTERPRESS used brick blocks / gold warns / forest passes. With
+   mint as primary and a single complement there is no third hue available:
+   blue would collide with gauge, amber with EMBER, crimson with reins, and a
+   fourth hue would break the "one secondary" rule. So:
+     pass  -> --mint-ink   solid 3px rule   (safe, verified, non-destructive)
+     block -> --rose       solid 3px rule   (destructive or refusing)
+     warn  -> --warn       DASHED 3px rule  (a default worth knowing)
+   Warn is a high-emphasis neutral rather than a hue, so its rule style and its
+   word label carry the state. No signal on this page is colour-only.        */
+:root {
+  color-scheme: light;
+  /* gradient ground: mint stop -> faintly warm grey stop */
+  --grad-a:  #DBEDE5;  --grad-b:     #F3F2EE;
+  --surface: #FAFAF9;  --surface-2:  #E7E6E3;  --code-bg: #ECEBE8;
+  --rule:    #D2D0CB;  --rule-soft:  #E3E2DD;
+  --ink:     #191A18;  --ink-2:      #40423E;  --ink-3:   #5F615C;
 
-              <svg class="absolute left-1 top-1 size-5 text-indigo-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
-                <path fill-rule="evenodd" d="M11 2a1 1 0 1 0-2 0v6.5a.5.5 0 0 1-1 0V3a1 1 0 1 0-2 0v5.5a.5.5 0 0 1-1 0V5a1 1 0 1 0-2 0v7a7 7 0 1 0 14 0V8a1 1 0 1 0-2 0v3.5a.5.5 0 0 1-1 0V3a1 1 0 1 0-2 0v5.5a.5.5 0 0 1-1 0V2Z" clip-rule="evenodd" />
-              </svg>
+  --mint:      #2E9E80;  --mint-soft: #4FA98C;  --mint-wash: #D5EAE1;
+  --mint-ink:  #0B6B58;  /* mint as TEXT: --mint alone is 3.1:1 on paper */
+  --rose:      #A82D5C;  --rose-soft: #C86B8A;  --rose-wash: #F7E2EA;
+  --warn:      #2E2F2B;  --warn-soft: #8C8D86;  --warn-wash: #E9E8E4;
 
-              <svg class="absolute left-1 top-1 size-5 text-indigo-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
-                <path d="M10 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM1.49 15.326a.78.78 0 0 1-.358-.442 3 3 0 0 1 4.308-3.516 6.484 6.484 0 0 0-1.905 3.959c-.023.222-.014.442.025.654a4.97 4.97 0 0 1-2.07-.655ZM16.44 15.98a4.97 4.97 0 0 0 2.07-.654.78.78 0 0 0 .357-.442 3 3 0 0 0-4.308-3.517 6.484 6.484 0 0 1 1.907 3.96 2.32 2.32 0 0 1-.026.654ZM18 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM5.304 16.19a.844.844 0 0 1-.277-.71 5 5 0 0 1 9.947 0 .843.843 0 0 1-.277.71A6.975 6.975 0 0 1 10 18a6.974 6.974 0 0 1-4.696-1.81Z" />
-              </svg>
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --measure: 66ch;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+}
 
-              <svg class="absolute left-1 top-1 size-5 text-indigo-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
-                <path d="M10 2a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 2ZM10 15a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 15ZM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM15.657 5.404a.75.75 0 1 0-1.06-1.06l-1.061 1.06a.75.75 0 0 0 1.06 1.06l1.06-1.06ZM6.464 14.596a.75.75 0 1 0-1.06-1.06l-1.06 1.06a.75.75 0 0 0 1.06 1.06l1.06-1.06ZM18 10a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 18 10ZM5 10a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 5 10ZM14.596 15.657a.75.75 0 0 0 1.06-1.06l-1.06-1.061a.75.75 0 1 0-1.06 1.06l1.06 1.06ZM5.404 6.464a.75.75 0 0 0 1.06-1.06l-1.06-1.06a.75.75 0 1 0-1.061 1.06l1.06 1.06Z" />
-              </svg> -->
-                    </dl>
-                </div>
-            </main>
+/* Dark by system preference, unless the reader has explicitly chosen light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --grad-a:  #08201A;  --grad-b:     #171715;
+    --surface: #1B1B19;  --surface-2:  #262624;  --code-bg: #0D0D0C;
+    --rule:    #302F2C;  --rule-soft:  #262523;
+    --ink:     #ECEBE7;  --ink-2:      #B9B8B2;  --ink-3:   #989791;
+    --mint:      #5FD8B4;  --mint-soft: #8FE0C2;  --mint-wash: #0F2620;
+    --mint-ink:  #5FD8B4;
+    --rose:      #F093AE;  --rose-soft: #F3ADBE;  --rose-wash: #2B171E;
+    --warn:      #D6D5CF;  --warn-soft: #6E6D68;  --warn-wash: #232321;
+  }
+}
+/* The explicit toggle wins over the media query, in both directions. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --grad-a:  #08201A;  --grad-b:     #171715;
+  --surface: #1B1B19;  --surface-2:  #262624;  --code-bg: #0D0D0C;
+  --rule:    #302F2C;  --rule-soft:  #262523;
+  --ink:     #ECEBE7;  --ink-2:      #B9B8B2;  --ink-3:   #989791;
+  --mint:      #5FD8B4;  --mint-soft: #8FE0C2;  --mint-wash: #0F2620;
+  --mint-ink:  #5FD8B4;
+  --rose:      #F093AE;  --rose-soft: #F3ADBE;  --rose-wash: #2B171E;
+  --warn:      #D6D5CF;  --warn-soft: #6E6D68;  --warn-wash: #232321;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --grad-a:  #DBEDE5;  --grad-b:     #F3F2EE;
+  --surface: #FAFAF9;  --surface-2:  #E7E6E3;  --code-bg: #ECEBE8;
+  --rule:    #D2D0CB;  --rule-soft:  #E3E2DD;
+  --ink:     #191A18;  --ink-2:      #40423E;  --ink-3:   #5F615C;
+  --mint:      #2E9E80;  --mint-soft: #4FA98C;  --mint-wash: #D5EAE1;
+  --mint-ink:  #0B6B58;
+  --rose:      #A82D5C;  --rose-soft: #C86B8A;  --rose-wash: #F7E2EA;
+  --warn:      #2E2F2B;  --warn-soft: #8C8D86;  --warn-wash: #E9E8E4;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--grad-b); }
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.62;
+  -webkit-text-size-adjust: 100%;
+}
+/* The gradient ground. Fixed to the viewport so the sweep is visible on a long
+   page, and flat: no blur, no bloom, no gradient text. Panels sit on solid
+   fills over it so no body text ever rides the moving background. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(158deg, var(--grad-a) 0%, var(--grad-b) 100%);
+}
+/* No overflow-x on html/body: that would break the sticky rail nav. Every wide
+   thing on this page scrolls inside its own container instead. */
+h1, h2, h3, h4, th, figcaption, code, pre, kbd,
+.eyebrow, .byline, .provenance, .railnav, .chip, .num, .tag, .signal {
+  font-family: var(--mono);
+}
+p, li, dd, dt { max-width: var(--measure); }
+a { color: var(--mint-ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--mint-ink); outline-offset: 3px; border-radius: 1px; }
+code {
+  font-size: .88em;
+  background: var(--code-bg);
+  border: 1px solid var(--rule-soft);
+  border-radius: 2px;
+  padding: .08em .32em;
+  overflow-wrap: break-word;
+}
+strong { font-weight: 600; }
+
+.vh {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  font-family: var(--mono); font-size: .8rem;
+}
+.skip:focus {
+  left: var(--pad); top: .5rem; z-index: 20;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--rule); padding: .5rem .8rem;
+}
+
+.shell { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad) 6rem; }
+
+/* ── Masthead ──────────────────────────────────────────────────────────── */
+.masthead { border-bottom: 3px double var(--rule); padding: 3rem 0 2rem; }
+.masthead-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+}
+.eyebrow {
+  font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--mint-ink); font-weight: 600;
+}
+.masthead h1 {
+  font-weight: 600; font-size: clamp(2.1rem, 6vw, 3.6rem);
+  line-height: 1.05; max-width: 20ch; margin: 0 0 1.1rem;
+  letter-spacing: -.02em;
+}
+.masthead h1 em { font-style: normal; color: var(--rose); }
+.standfirst {
+  font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+  color: var(--ink-2); max-width: 58ch; margin: 0 0 1.6rem;
+}
+.byline {
+  display: flex; align-items: baseline; gap: .9rem 1.4rem; flex-wrap: wrap;
+  font-size: .82rem; margin-bottom: .7rem;
+}
+.byline .name {
+  border-bottom: 2px solid var(--mint); padding-bottom: 2px;
+  color: var(--ink); font-weight: 600;
+}
+.provenance { font-size: .72rem; color: var(--ink-3); margin: 0; max-width: none; }
+.provenance a { color: var(--ink-3); }
+
+/* Theme toggle */
+.theme-toggle {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-2);
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 2px; padding: .45rem .7rem; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .5rem;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink-3); }
+.theme-toggle .dot {
+  width: 9px; height: 9px; border: 1px solid var(--mint-soft);
+  background: var(--mint); border-radius: 1px;
+}
+
+/* ── Facts strip ──────────────────────────────────────────────────────── */
+.signals {
+  list-style: none; margin: 2rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+}
+.signal {
+  background: var(--surface); padding: .8rem 1rem;
+  display: flex; flex-direction: column; gap: .3rem;
+  font-size: .8rem; color: var(--ink); max-width: none;
+}
+.signal b {
+  color: var(--ink-3); font-weight: 600; font-size: .66rem;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* ── Rail nav ─────────────────────────────────────────────────────────── */
+/* Solid fill, not a translucent blur: the ground is a gradient, and a frosted
+   panel over it would put moving colour behind small mono text. */
+.railnav {
+  position: sticky; top: 0; z-index: 10;
+  margin: 2.5rem 0 0;
+  background: var(--surface);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.railnav ol {
+  list-style: none; margin: 0; padding: .6rem 0;
+  display: flex; gap: 1.35rem; overflow-x: auto;
+  scrollbar-width: thin;
+}
+.railnav li { flex: none; max-width: none; }
+.railnav a {
+  font-size: .74rem; color: var(--ink-2); text-decoration: none;
+  white-space: nowrap; display: inline-block;
+  border-bottom: 2px solid transparent; padding-bottom: 2px;
+}
+.railnav a:hover, .railnav a:focus-visible { color: var(--ink); border-bottom-color: var(--mint); }
+.railnav a .n { color: var(--rose); font-weight: 600; margin-right: .4em; }
+
+/* ── Rungs ────────────────────────────────────────────────────────────── */
+.rung { border-bottom: 1px solid var(--rule); padding: 3rem 0; scroll-margin-top: 4.5rem; }
+.rung:last-of-type { border-bottom: none; }
+.rung-head { display: grid; gap: .75rem; }
+.rung-index .num {
+  font-size: clamp(2.5rem, 7vw, 3.9rem); font-weight: 700; line-height: .85;
+  color: var(--rose); font-variant-numeric: tabular-nums; display: block;
+}
+.rung-index .meter { display: flex; gap: 3px; margin-top: .7rem; }
+.rung-index .meter i {
+  width: 11px; height: 11px; border: 1px solid var(--mint-soft);
+  border-radius: 1px; display: block;
+}
+.rung-index .meter i.on { background: var(--mint); }
+.rung h2 {
+  font-weight: 600; font-size: clamp(1.35rem, 3.4vw, 1.95rem);
+  margin: 0; letter-spacing: -.015em;
+}
+.thesis { font-size: 1.05rem; color: var(--ink-2); margin: .5rem 0 0; }
+.rung-body { margin-top: 1.5rem; }
+.rung-body > :first-child { margin-top: 0; }
+.rung-body p { margin: 1rem 0; }
+
+@media (min-width: 900px) {
+  .rung-head { grid-template-columns: 7.5rem 1fr; gap: 0 2rem; align-items: start; }
+  .rung-body { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 2rem; }
+  .rung-body > * { grid-column: 2; }
+}
+
+h3.sub {
+  font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  font-weight: 600; color: var(--ink-2);
+  display: flex; align-items: center; gap: .8rem;
+  margin: 2.4rem 0 .9rem;
+}
+h3.sub::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+/* ── Chips ────────────────────────────────────────────────────────────── */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.chip {
+  font-size: .72rem; color: var(--ink-2); background: var(--surface);
+  border: 1px solid var(--rule); border-left: 3px solid var(--rule); border-radius: 2px;
+  padding: .32rem .6rem; max-width: none;
+}
+.chip.kind-make { border-left-color: var(--mint); }   /* pass: creates files      */
+.chip.kind-gate { border-left-color: var(--rose); }   /* block: destructive       */
+.chip.kind-cmd  { border-left-color: var(--ink-3); }  /* no signal: everyday work */
+
+/* ── Code figures ─────────────────────────────────────────────────────── */
+.code { margin: 1.5rem 0; border: 1px solid var(--rule); border-radius: 2px; background: var(--code-bg); }
+.code figcaption {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--surface-2); border-bottom: 1px solid var(--rule);
+  font-size: .72rem; color: var(--ink-2); padding: .5rem .85rem;
+}
+.code figcaption .tag { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.code figcaption .tag.pass  { color: var(--mint-ink); }
+.code figcaption .tag.warn  { color: var(--warn); }
+.code pre {
+  margin: 0; padding: .9rem 1rem; overflow-x: auto;
+  font-size: .82rem; line-height: 1.6; color: var(--ink);
+  -webkit-overflow-scrolling: touch;
+}
+.code pre code {
+  background: none; border: none; padding: 0; font-size: inherit;
+  white-space: pre; overflow-wrap: normal;
+}
+
+/* ── Tables ───────────────────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--rule); border-radius: 2px; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; background: var(--surface); }
+th, td { text-align: left; padding: .6rem .85rem; border-bottom: 1px solid var(--rule-soft); font-size: .86rem; max-width: none; }
+th { background: var(--surface-2); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+td code { white-space: nowrap; }
+
+/* ── Definition lists ─────────────────────────────────────────────────── */
+dl.defs { margin: 1.25rem 0; }
+dl.defs dt { font-family: var(--mono); font-size: .82rem; color: var(--ink); font-weight: 600; margin-top: .9rem; }
+dl.defs dd { margin: .2rem 0 0; color: var(--ink-2); }
+
+/* ── Feature grid ─────────────────────────────────────────────────────── */
+.grid {
+  list-style: none; margin: 1.75rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+}
+.grid > li { background: var(--surface); padding: 1.1rem 1.1rem 1.25rem; max-width: none; }
+.grid h3 { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .5rem; color: var(--mint-ink); }
+.grid p { margin: 0; font-size: .92rem; color: var(--ink-2); }
+
+/* ── Callout ──────────────────────────────────────────────────────────── */
+/* warn: dashed rule, so the state does not rest on colour alone */
+.callout {
+  margin: 1.5rem 0; padding: 1rem 1.15rem;
+  border: 1px solid var(--rule); border-left: 3px dashed var(--warn-soft);
+  border-radius: 2px; background: var(--warn-wash);
+}
+.callout p { margin: 0; }
+.callout .label {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--warn); font-weight: 600;
+  display: block; margin-bottom: .35rem;
+}
+.callout.takeaway { border-left: 3px solid var(--mint); background: var(--mint-wash); }
+.callout.takeaway .label { color: var(--mint-ink); }
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+.page-foot { border-top: 3px double var(--rule); margin-top: 3rem; padding-top: 1.75rem; }
+.page-foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin: 0 0 1rem; padding: 0; }
+.page-foot li { max-width: none; }
+.page-foot a { font-family: var(--mono); font-size: .82rem; }
+.page-foot .provenance { max-width: var(--measure); }
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle, .railnav a, a { transition: color .15s ease, border-color .15s ease; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the manual</a>
+
+<div class="shell">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="eyebrow">Static site generator · ottogen</span>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to the dark theme">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="theme-label" aria-hidden="true">Dark</span>
+      </button>
+    </div>
+
+    <h1>Otto-<em>matically</em> build sites with Otto</h1>
+
+    <p class="standfirst">
+      Otto renders AsciiDoc into a static site, and its conventions come from Jekyll:
+      layouts, includes, data files, posts, drafts, permalinks, and custom collections.
+      Install the <code>ottogen</code> gem, run <code>otto init</code>, and you have a
+      site you can build and serve locally. This page is the whole manual, from the
+      install line to an AsciiDoc primer. It needs Ruby 3.0 or newer.
+    </p>
+
+    <p class="byline">
+      <span class="name">Ian Johnson</span>
+      <a href="https://github.com/tacoda/otto">github.com/tacoda/otto</a>
+      <a href="https://rubygems.org/gems/ottogen">rubygems.org/gems/ottogen</a>
+    </p>
+    <p class="provenance">
+      MIT licensed · Ruby 3.0 or newer · Everything below comes from the repository README,
+      the gemspec, and the CLI source.
+    </p>
+  </header>
+
+
+  <ul class="signals">
+    <li class="signal"><b>Gem</b><span>ottogen</span></li>
+    <li class="signal"><b>Command</b><span>otto</span></li>
+    <li class="signal"><b>Needs</b><span>Ruby 3.0 or newer</span></li>
+    <li class="signal"><b>Serves on</b><span>port 8778</span></li>
+    <li class="signal"><b>License</b><span>MIT</span></li>
+  </ul>
+
+  <nav class="railnav" aria-label="Sections of this page">
+    <ol>
+      <li><a href="#s1" data-scroll><span class="n">01</span>What Otto is</a></li>
+      <li><a href="#s2" data-scroll><span class="n">02</span>Install</a></li>
+      <li><a href="#s3" data-scroll><span class="n">03</span>Quickstart</a></li>
+      <li><a href="#s4" data-scroll><span class="n">04</span>Commands</a></li>
+      <li><a href="#s5" data-scroll><span class="n">05</span>Project layout</a></li>
+      <li><a href="#s6" data-scroll><span class="n">06</span>Configuration</a></li>
+      <li><a href="#s7" data-scroll><span class="n">07</span>Pages and posts</a></li>
+      <li><a href="#s8" data-scroll><span class="n">08</span>Layouts and includes</a></li>
+      <li><a href="#s9" data-scroll><span class="n">09</span>Data files</a></li>
+      <li><a href="#s10" data-scroll><span class="n">10</span>Collections</a></li>
+      <li><a href="#s11" data-scroll><span class="n">11</span>Permalinks</a></li>
+      <li><a href="#s12" data-scroll><span class="n">12</span>Drafts</a></li>
+      <li><a href="#s13" data-scroll><span class="n">13</span>Health checks</a></li>
+      <li><a href="#s14" data-scroll><span class="n">14</span>AsciiDoc primer</a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+
+    <!-- 01 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s1" aria-labelledby="h-s1">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">01</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
         </div>
-    </body>
+        <div>
+          <h2 id="h-s1">What Otto is</h2>
+          <p class="thesis">
+            An AsciiDoc-powered static site generator with Jekyll-style conventions:
+            layouts, includes, data files, posts, drafts, permalinks, and custom collections.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <ul class="grid">
+          <li>
+            <h3>AsciiDoc</h3>
+            <p>Otto uses AsciiDoc markup to generate HTML.</p>
+          </li>
+          <li>
+            <h3>Jekyll-style conventions</h3>
+            <p>Layouts, includes, data files, posts, drafts, permalinks, and custom collections.</p>
+          </li>
+          <li>
+            <h3>Built-in server</h3>
+            <p><code>otto serve</code> serves <code>_build/</code> on port 8778. <code>otto watch</code> rebuilds when a file changes.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s2" aria-labelledby="h-s2">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">02</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s2">Install</h2>
+          <p class="thesis">One gem, one executable. The gem is <code>ottogen</code>; the command it installs is <code>otto</code>.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>shell</span><span class="tag">install</span></figcaption>
+          <pre><code>gem install ottogen</code></pre>
+        </figure>
+        <p>Otto requires Ruby 3.0 or newer.</p>
+      </div>
+    </section>
+
+    <!-- 03 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s3" aria-labelledby="h-s3">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">03</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s3">Quickstart</h2>
+          <p class="thesis">Five lines take you from an empty directory to a site in a browser.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>shell</span><span class="tag pass">quickstart</span></figcaption>
+          <pre><code>gem install ottogen
+mkdir mysite &amp;&amp; cd mysite
+otto init
+otto build
+otto serve
+open http://127.0.0.1:8778/</code></pre>
+        </figure>
+        <p>
+          Open <code>http://127.0.0.1:8778/</code>. You should see the welcome page,
+          wrapped in the default layout.
+        </p>
+      </div>
+    </section>
+
+    <!-- 04 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s4" aria-labelledby="h-s4">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">04</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s4">Commands</h2>
+          <p class="thesis">The whole surface of the CLI, in nine lines.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <div class="table-wrap">
+          <table>
+            <caption class="vh">Otto commands and what each one does</caption>
+            <thead>
+              <tr><th scope="col">Command</th><th scope="col">Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>otto init [DIR]</code></td><td>Scaffold a new site (current dir if omitted)</td></tr>
+              <tr><td><code>otto build</code></td><td>Render the site to <code>_build/</code></td></tr>
+              <tr><td><code>otto build --drafts</code></td><td>Include posts from <code>_drafts/</code></td></tr>
+              <tr><td><code>otto watch</code></td><td>Rebuild on file change</td></tr>
+              <tr><td><code>otto serve</code></td><td>Serve <code>_build/</code> on port 8778</td></tr>
+              <tr><td><code>otto generate PAGE</code></td><td>Create a new page in <code>pages/</code></td></tr>
+              <tr><td><code>otto post "Title"</code></td><td>Create a new dated post in <code>_posts/</code></td></tr>
+              <tr><td><code>otto clean</code></td><td>Delete <code>_build/</code></td></tr>
+              <tr><td><code>otto doctor</code></td><td>Sanity-check project layout</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="chips">
+          <li class="chip kind-make">Creates files: <code>init</code>, <code>generate</code>, <code>post</code></li>
+          <li class="chip kind-cmd">Renders: <code>build</code>, <code>watch</code>, <code>serve</code></li>
+          <li class="chip kind-gate">Deletes <code>_build/</code>: <code>clean</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s5" aria-labelledby="h-s5">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">05</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s5">Project layout</h2>
+          <p class="thesis">
+            <code>otto init</code> writes this tree. Each directory has one job, and the
+            leading underscore marks the ones Otto reads rather than copies.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>my-site/</span><span class="tag">scaffold</span></figcaption>
+          <pre><code>my-site/
+├── .otto                 # marker
+├── config.yml            # site config
+├── assets/               # copied verbatim into _build/
+├── pages/                # AsciiDoc pages, output mirrors path
+├── _layouts/             # ERB layouts (.html.erb)
+├── _includes/            # ERB partials
+├── _data/                # YAML/JSON files exposed as site.data.*
+├── _posts/               # YYYY-MM-DD-slug.adoc
+└── _drafts/              # undated drafts (excluded by default)</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s6" aria-labelledby="h-s6">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">06</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s6">Configuration</h2>
+          <p class="thesis">Site-wide settings live in <code>config.yml</code> at the project root.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>config.yml</span><span class="tag warn">defaults</span></figcaption>
+          <pre><code>title: My Otto Site
+description: Things I write
+url: https://example.com
+baseurl: ""
+
+permalink: /:year/:month/:day/:slug/
+
+collections:
+  recipes:
+    output: true</code></pre>
+        </figure>
+        <p>
+          The <code>permalink</code> setting accepts five tokens: <code>:year</code>,
+          <code>:month</code>, <code>:day</code>, <code>:slug</code>, and <code>:title</code>.
+          If a template ends in <code>/</code>, Otto writes <code>&lt;path&gt;/index.html</code>
+          and you get a pretty URL.
+        </p>
+      </div>
+    </section>
+
+    <!-- 07 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s7" aria-labelledby="h-s7">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">07</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s7">Pages and posts</h2>
+          <p class="thesis">
+            Both are AsciiDoc files with YAML front matter, and both go through the same
+            rendering pipeline. The difference is where they live and how you name them.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+
+        <h3 class="sub">Authoring a page</h3>
+        <p>
+          Pages live under <code>pages/</code>. The output path mirrors the source path,
+          so <code>pages/about.adoc</code> becomes <code>/about.html</code>.
+        </p>
+        <figure class="code">
+          <figcaption><span>pages/about.adoc</span><span class="tag">page</span></figcaption>
+          <pre><code>---
+layout: default
+title: About
+---
+= About
+
+This is the about page.</code></pre>
+        </figure>
+        <p>The <code>---</code> block is YAML front matter, and its values reach you two ways:</p>
+        <dl class="defs">
+          <dt>In the AsciiDoc body</dt>
+          <dd><code>{page_title}</code>, <code>{page_url}</code>, <code>{site_title}</code>, and the rest.</dd>
+          <dt>In an ERB layout</dt>
+          <dd><code>&lt;%= page.title %&gt;</code>, <code>&lt;%= site.title %&gt;</code>.</dd>
+        </dl>
+
+        <h3 class="sub">Authoring a post</h3>
+        <p>
+          Run <code>otto post "My First Post"</code> to scaffold a post. It creates
+          <code>_posts/YYYY-MM-DD-my-first-post.adoc</code> and fills in the front matter for you.
+        </p>
+        <p>Posts share the page pipeline, and they add three behaviors:</p>
+        <ul>
+          <li>Otto derives the date and the slug from the filename.</li>
+          <li>Every post appears in <code>site.posts</code>, sorted by date descending.</li>
+          <li>
+            <code>tags:</code> and <code>categories:</code> in front matter feed
+            <code>site.tags</code> and <code>site.categories</code>, which are hashes keyed
+            by tag or category.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 08 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s8" aria-labelledby="h-s8">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">08</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s8">Layouts and includes</h2>
+          <p class="thesis">
+            A layout wraps rendered AsciiDoc in HTML. A partial is a fragment you pull into
+            a layout. Both are ERB.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+
+        <h3 class="sub">Layouts</h3>
+        <p>
+          Layouts live in <code>_layouts/</code>. The default scaffold gives you
+          <code>_layouts/default.html.erb</code>.
+        </p>
+        <figure class="code">
+          <figcaption><span>_layouts/default.html.erb</span><span class="tag">layout</span></figcaption>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;&lt;title&gt;&lt;%= page.title %&gt;&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;&lt;%= content %&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </figure>
+        <p>Every layout is an ERB template with three locals:</p>
+        <dl class="defs">
+          <dt>content</dt>
+          <dd>The rendered AsciiDoc body of the page or post.</dd>
+          <dt>page</dt>
+          <dd>The page or post object, carrying its front matter, its URL, and so on.</dd>
+          <dt>site</dt>
+          <dd>The site config and data, including the title, the posts, and the collections.</dd>
+        </dl>
+        <p>Layouts can chain, because a layout may declare front matter of its own:</p>
+        <figure class="code">
+          <figcaption><span>_layouts/post.html.erb</span><span class="tag">chained layout</span></figcaption>
+          <pre><code>---
+layout: default
+---
+&lt;article&gt;&lt;%= content %&gt;&lt;/article&gt;</code></pre>
+        </figure>
+        <p>
+          So Otto wraps a page using <code>layout: post</code> in
+          <code>_layouts/post.html.erb</code>, then wraps that result in
+          <code>_layouts/default.html.erb</code>.
+        </p>
+
+        <h3 class="sub">Includes (partials)</h3>
+        <p>
+          Drop reusable HTML or ERB into <code>_includes/</code>. Then call
+          <code>&lt;%= partial 'name.html' %&gt;</code> from any layout, or from another partial.
+        </p>
+        <figure class="code">
+          <figcaption><span>_includes/</span><span class="tag">partials</span></figcaption>
+          <pre><code>_includes/
+  header.html
+  footer.html</code></pre>
+        </figure>
+        <p>Partials see the same <code>site</code>, <code>page</code>, and <code>content</code> as the calling layout.</p>
+      </div>
+    </section>
+
+    <!-- 09 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s9" aria-labelledby="h-s9">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">09</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s9">Data files</h2>
+          <p class="thesis">
+            Otto exposes anything in <code>_data/</code> as <code>site.data.&lt;filename&gt;</code>.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>_data/nav.yml</span><span class="tag">data</span></figcaption>
+          <pre><code>- title: Home
+  url: /
+- title: About
+  url: /about</code></pre>
+        </figure>
+        <figure class="code">
+          <figcaption><span>_includes/nav.html</span><span class="tag">usage</span></figcaption>
+          <pre><code>&lt;nav&gt;
+  &lt;% site.data.nav.each do |item| %&gt;
+    &lt;a href="&lt;%= item['url'] %&gt;"&gt;&lt;%= item['title'] %&gt;&lt;/a&gt;
+  &lt;% end %&gt;
+&lt;/nav&gt;</code></pre>
+        </figure>
+        <p>Otto reads both YAML and JSON.</p>
+      </div>
+    </section>
+
+    <!-- 10 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s10" aria-labelledby="h-s10">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">10</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s10">Collections</h2>
+          <p class="thesis">
+            A collection is a group of documents that is neither a page nor a post. Declare
+            it in <code>config.yml</code>, then create the matching directory.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>config.yml</span><span class="tag">collection</span></figcaption>
+          <pre><code>collections:
+  recipes:
+    output: true</code></pre>
+        </figure>
+        <p>
+          Files in <code>_recipes/*.adoc</code> become <code>site.recipes</code>, an array of items.
+          With <code>output: true</code> they render to <code>/recipes/&lt;slug&gt;.html</code>.
+          With <code>output: false</code> they are available to layouts, but Otto does not write
+          them to disk.
+        </p>
+      </div>
+    </section>
+
+    <!-- 11 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s11" aria-labelledby="h-s11">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">11</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s11">Permalinks</h2>
+          <p class="thesis">Set a URL on one document, or a default for every post.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <p>To customize one document, put <code>permalink</code> in its front matter:</p>
+        <figure class="code">
+          <figcaption><span>front matter</span><span class="tag">per document</span></figcaption>
+          <pre><code>---
+permalink: /custom/path.html
+---</code></pre>
+        </figure>
+        <p>To set a default for every post, put it in <code>config.yml</code>:</p>
+        <figure class="code">
+          <figcaption><span>config.yml</span><span class="tag">global default</span></figcaption>
+          <pre><code>permalink: /:year/:month/:day/:slug/</code></pre>
+        </figure>
+        <p>
+          A template ending in <code>/</code> produces a pretty URL, because Otto writes
+          <code>&lt;path&gt;/index.html</code> instead of a bare <code>.html</code> file.
+          Five tokens are available: <code>:year</code>, <code>:month</code>, <code>:day</code>,
+          <code>:slug</code>, and <code>:title</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 12 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s12" aria-labelledby="h-s12">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">12</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s12">Drafts</h2>
+          <p class="thesis">
+            Drafts live in <code>_drafts/&lt;slug&gt;.adoc</code>, with no date prefix on the filename.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <div class="callout">
+          <span class="label">Default</span>
+          <p>Otto excludes drafts from a build. Pass <code>--drafts</code> to include them.</p>
+        </div>
+        <figure class="code">
+          <figcaption><span>shell</span><span class="tag warn">opt in</span></figcaption>
+          <pre><code>otto build --drafts
+otto watch --drafts</code></pre>
+        </figure>
+        <p>
+          When you include them, drafts take today's date, which sorts them to the top of
+          <code>site.posts</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 13 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s13" aria-labelledby="h-s13">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">13</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s13">Health checks</h2>
+          <p class="thesis">One command tells you whether the project layout is intact.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>shell</span><span class="tag pass">check</span></figcaption>
+          <pre><code>otto doctor</code></pre>
+        </figure>
+        <p><code>otto doctor</code> verifies the project layout and reports any missing files.</p>
+      </div>
+    </section>
+
+    <!-- 14 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s14" aria-labelledby="h-s14">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">14</span>
+          <span class="meter" title="Part 3 of 3: AsciiDoc"><span class="vh">Part 3 of 3, AsciiDoc</span><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        </div>
+        <div>
+          <h2 id="h-s14">AsciiDoc primer</h2>
+          <p class="thesis">
+            A working subset of AsciiDoc, enough to be productive. The full reference is at
+            <a href="https://docs.asciidoctor.org/asciidoc/latest/">docs.asciidoctor.org</a>.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+
+        <h3 class="sub">Document structure</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">structure</span></figcaption>
+          <pre><code>= Document title
+:author: Ada Lovelace
+:revdate: 2026-05-01
+
+== Section 1
+
+A paragraph.
+
+== Section 2
+
+Another paragraph.</code></pre>
+        </figure>
+        <p>
+          <code>= Title</code> is the document title, and <code>==</code>, <code>===</code>,
+          and deeper are subsections. An attribute below the title, in the form
+          <code>:key: value</code>, sets a document-wide variable.
+        </p>
+
+        <h3 class="sub">Paragraphs and text formatting</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">inline</span></figcaption>
+          <pre><code>A normal paragraph. *Bold*, _italic_, `monospace`, ~subscript~, ^superscript^.
+
+A second paragraph separated by a blank line.</code></pre>
+        </figure>
+
+        <h3 class="sub">Links</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">links</span></figcaption>
+          <pre><code>https://example.com[Example]
+link:about.html[About this site]</code></pre>
+        </figure>
+
+        <h3 class="sub">Lists</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">lists</span></figcaption>
+          <pre><code>* unordered
+* bullet
+** nested
+
+. ordered
+. one
+. two
+
+term:: definition
+another term:: another definition</code></pre>
+        </figure>
+
+        <h3 class="sub">Code blocks</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">source block</span></figcaption>
+          <pre><code>[source,ruby]
+----
+def hello
+  puts "world"
+end
+----</code></pre>
+        </figure>
+
+        <h3 class="sub">Admonitions</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag warn">admonitions</span></figcaption>
+          <pre><code>NOTE: A short note in line.
+
+[WARNING]
+====
+A longer warning block
+that spans multiple lines.
+====</code></pre>
+        </figure>
+        <p>
+          Five levels are available: <code>NOTE</code>, <code>TIP</code>,
+          <code>IMPORTANT</code>, <code>WARNING</code>, and <code>CAUTION</code>.
+        </p>
+
+        <h3 class="sub">Tables</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">tables</span></figcaption>
+          <pre><code>|===
+| Column 1 | Column 2
+
+| cell A1  | cell A2
+| cell B1  | cell B2
+|===</code></pre>
+        </figure>
+
+        <h3 class="sub">Images</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">images</span></figcaption>
+          <pre><code>image::pictures/cat.jpg[A cat, 400, 300]</code></pre>
+        </figure>
+        <p>The first argument is alt text, and the numbers are width and height.</p>
+
+        <h3 class="sub">Includes</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">includes</span></figcaption>
+          <pre><code>include::shared/disclaimer.adoc[]</code></pre>
+        </figure>
+        <p>
+          An AsciiDoc include pulls file content in at conversion time. Paths are relative
+          to the including file.
+        </p>
+
+        <h3 class="sub">Attributes in content</h3>
+        <p>Reference site and page metadata anywhere in the body:</p>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">attributes</span></figcaption>
+          <pre><code>This is {site_title}, written by {site_author}.
+You're reading "{page_title}" &#8212; see all posts at {site_url}/blog.</code></pre>
+        </figure>
+        <p>
+          Otto prefixes these keys with <code>site_</code>, for values from
+          <code>config.yml</code>, or <code>page_</code>, for values from the document's own
+          front matter.
+        </p>
+
+        <h3 class="sub">IDs and roles</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">ids and roles</span></figcaption>
+          <pre><code>[#main-section,role="lead"]
+== Hello</code></pre>
+        </figure>
+        <p>
+          That adds <code>id="main-section"</code> and <code>class="lead"</code> to the
+          rendered section.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-foot">
+    <ul>
+      <li><a href="https://github.com/tacoda/otto">Source on GitHub</a></li>
+      <li><a href="https://rubygems.org/gems/ottogen">ottogen on RubyGems</a></li>
+      <li><a href="https://docs.asciidoctor.org/asciidoc/latest/">AsciiDoc reference</a></li>
+      <li><a href="https://www.tacoda.dev/">tacoda.dev</a></li>
+    </ul>
+    <p class="provenance">Otto by Ian Johnson. MIT licensed.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── Theme toggle ──────────────────────────────────────────────────── */
+  var root = document.documentElement;
+  var btn = document.getElementById("theme-toggle");
+  var label = document.getElementById("theme-label");
+
+  function systemPrefersDark() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function activeTheme() {
+    var set = root.getAttribute("data-theme");
+    if (set === "light" || set === "dark") return set;
+    return systemPrefersDark() ? "dark" : "light";
+  }
+  function render() {
+    var dark = activeTheme() === "dark";
+    /* The button names the theme it switches to. */
+    label.textContent = dark ? "Light" : "Dark";
+    btn.setAttribute("aria-label", dark ? "Switch to the light theme" : "Switch to the dark theme");
+  }
+  btn.addEventListener("click", function () {
+    var next = activeTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("otto-theme", next); } catch (e) { /* storage blocked */ }
+    render();
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onChange = function () { render(); };
+    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
+    else if (mq.addListener) { mq.addListener(onChange); }
+  }
+  render();
+
+  /* ── In-page nav, without putting a hash in the URL ────────────────── */
+  var reduce = window.matchMedia
+    && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest("a[data-scroll]") : null;
+    if (!link) return;
+    var id = link.getAttribute("href").slice(1);
+    var target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    /* Move focus so keyboard and screen-reader users land where they clicked. */
+    var heading = target.querySelector("h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
+  });
+})();
+</script>
+</body>
 </html>
