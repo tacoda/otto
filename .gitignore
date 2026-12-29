@@ -1,3 +1,6 @@
 *.gem
 .test-output/
 _build/
+# Hugo build output
+/public/
+.hugo_build.lock

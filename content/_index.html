@@ -1,0 +1,773 @@
+---
+title: "Otto"
+seo_title: "Otto: AsciiDoc static site generator"
+description: "Otto is an AsciiDoc-powered static site generator with Jekyll-style conventions: layouts, includes, data files, posts, drafts, permalinks, and custom collections. Install the ottogen gem. Requires Ruby 3.0 or newer."
+social_title: "Otto: AsciiDoc static site generator"
+social_description: "AsciiDoc-powered static site generator with Jekyll-style conventions: layouts, includes, data files, posts, drafts, permalinks, and custom collections."
+twitter_description: "AsciiDoc-powered static site generator with Jekyll-style conventions: layouts, includes, data files, posts, drafts, permalinks, and custom collections."
+og_type: "website"
+no_favicon: true
+theme_colors:
+  - content: "#F3F2EE"
+    media: "(prefers-color-scheme: light)"
+  - content: "#171715"
+    media: "(prefers-color-scheme: dark)"
+head_script: "\n  /* Set the stored theme before first paint so the page never flashes. */\n  try {\n    var t = localStorage.getItem(\"otto-theme\");\n    if (t === \"light\" || t === \"dark\") {\n      document.documentElement.setAttribute(\"data-theme\", t);\n    }\n  } catch (e) { /* storage blocked; fall back to prefers-color-scheme */ }\n"
+voice_register: "informational"
+voice_english: "ste"
+voice_first_person: "exempt: reference documentation, every fact comes from the README, the gemspec, or the CLI source, not from me"
+styles:
+  - "letterpress/otto.css"
+---
+<a class="skip" href="#main">Skip to the manual</a>
+
+<div class="shell">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="eyebrow">Static site generator · ottogen</span>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to the dark theme">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="theme-label" aria-hidden="true">Dark</span>
+      </button>
+    </div>
+
+    <h1>Otto-<em>matically</em> build sites with Otto</h1>
+
+    <p class="standfirst">
+      Otto renders AsciiDoc into a static site, and its conventions come from Jekyll:
+      layouts, includes, data files, posts, drafts, permalinks, and custom collections.
+      Install the <code>ottogen</code> gem, run <code>otto init</code>, and you have a
+      site you can build and serve locally. This page is the whole manual, from the
+      install line to an AsciiDoc primer. It needs Ruby 3.0 or newer.
+    </p>
+
+    <p class="byline">
+      <span class="name">Ian Johnson</span>
+      <a href="https://github.com/tacoda/otto">github.com/tacoda/otto</a>
+      <a href="https://rubygems.org/gems/ottogen">rubygems.org/gems/ottogen</a>
+    </p>
+    <p class="provenance">
+      MIT licensed · Ruby 3.0 or newer · Everything below comes from the repository README,
+      the gemspec, and the CLI source.
+    </p>
+  </header>
+
+
+  <ul class="signals">
+    <li class="signal"><b>Gem</b><span>ottogen</span></li>
+    <li class="signal"><b>Command</b><span>otto</span></li>
+    <li class="signal"><b>Needs</b><span>Ruby 3.0 or newer</span></li>
+    <li class="signal"><b>Serves on</b><span>port 8778</span></li>
+    <li class="signal"><b>License</b><span>MIT</span></li>
+  </ul>
+
+  <nav class="railnav" aria-label="Sections of this page">
+    <ol>
+      <li><a href="#s1" data-scroll><span class="n">01</span>What Otto is</a></li>
+      <li><a href="#s2" data-scroll><span class="n">02</span>Install</a></li>
+      <li><a href="#s3" data-scroll><span class="n">03</span>Quickstart</a></li>
+      <li><a href="#s4" data-scroll><span class="n">04</span>Commands</a></li>
+      <li><a href="#s5" data-scroll><span class="n">05</span>Project layout</a></li>
+      <li><a href="#s6" data-scroll><span class="n">06</span>Configuration</a></li>
+      <li><a href="#s7" data-scroll><span class="n">07</span>Pages and posts</a></li>
+      <li><a href="#s8" data-scroll><span class="n">08</span>Layouts and includes</a></li>
+      <li><a href="#s9" data-scroll><span class="n">09</span>Data files</a></li>
+      <li><a href="#s10" data-scroll><span class="n">10</span>Collections</a></li>
+      <li><a href="#s11" data-scroll><span class="n">11</span>Permalinks</a></li>
+      <li><a href="#s12" data-scroll><span class="n">12</span>Drafts</a></li>
+      <li><a href="#s13" data-scroll><span class="n">13</span>Health checks</a></li>
+      <li><a href="#s14" data-scroll><span class="n">14</span>AsciiDoc primer</a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+
+    <!-- 01 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s1" aria-labelledby="h-s1">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">01</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s1">What Otto is</h2>
+          <p class="thesis">
+            An AsciiDoc-powered static site generator with Jekyll-style conventions:
+            layouts, includes, data files, posts, drafts, permalinks, and custom collections.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <ul class="grid">
+          <li>
+            <h3>AsciiDoc</h3>
+            <p>Otto uses AsciiDoc markup to generate HTML.</p>
+          </li>
+          <li>
+            <h3>Jekyll-style conventions</h3>
+            <p>Layouts, includes, data files, posts, drafts, permalinks, and custom collections.</p>
+          </li>
+          <li>
+            <h3>Built-in server</h3>
+            <p><code>otto serve</code> serves <code>_build/</code> on port 8778. <code>otto watch</code> rebuilds when a file changes.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s2" aria-labelledby="h-s2">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">02</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s2">Install</h2>
+          <p class="thesis">One gem, one executable. The gem is <code>ottogen</code>; the command it installs is <code>otto</code>.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>shell</span><span class="tag">install</span></figcaption>
+          <pre><code>gem install ottogen</code></pre>
+        </figure>
+        <p>Otto requires Ruby 3.0 or newer.</p>
+      </div>
+    </section>
+
+    <!-- 03 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s3" aria-labelledby="h-s3">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">03</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s3">Quickstart</h2>
+          <p class="thesis">Five lines take you from an empty directory to a site in a browser.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>shell</span><span class="tag pass">quickstart</span></figcaption>
+          <pre><code>gem install ottogen
+mkdir mysite &amp;&amp; cd mysite
+otto init
+otto build
+otto serve
+open http://127.0.0.1:8778/</code></pre>
+        </figure>
+        <p>
+          Open <code>http://127.0.0.1:8778/</code>. You should see the welcome page,
+          wrapped in the default layout.
+        </p>
+      </div>
+    </section>
+
+    <!-- 04 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s4" aria-labelledby="h-s4">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">04</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s4">Commands</h2>
+          <p class="thesis">The whole surface of the CLI, in nine lines.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <div class="table-wrap">
+          <table>
+            <caption class="vh">Otto commands and what each one does</caption>
+            <thead>
+              <tr><th scope="col">Command</th><th scope="col">Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>otto init [DIR]</code></td><td>Scaffold a new site (current dir if omitted)</td></tr>
+              <tr><td><code>otto build</code></td><td>Render the site to <code>_build/</code></td></tr>
+              <tr><td><code>otto build --drafts</code></td><td>Include posts from <code>_drafts/</code></td></tr>
+              <tr><td><code>otto watch</code></td><td>Rebuild on file change</td></tr>
+              <tr><td><code>otto serve</code></td><td>Serve <code>_build/</code> on port 8778</td></tr>
+              <tr><td><code>otto generate PAGE</code></td><td>Create a new page in <code>pages/</code></td></tr>
+              <tr><td><code>otto post "Title"</code></td><td>Create a new dated post in <code>_posts/</code></td></tr>
+              <tr><td><code>otto clean</code></td><td>Delete <code>_build/</code></td></tr>
+              <tr><td><code>otto doctor</code></td><td>Sanity-check project layout</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="chips">
+          <li class="chip kind-make">Creates files: <code>init</code>, <code>generate</code>, <code>post</code></li>
+          <li class="chip kind-cmd">Renders: <code>build</code>, <code>watch</code>, <code>serve</code></li>
+          <li class="chip kind-gate">Deletes <code>_build/</code>: <code>clean</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s5" aria-labelledby="h-s5">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">05</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s5">Project layout</h2>
+          <p class="thesis">
+            <code>otto init</code> writes this tree. Each directory has one job, and the
+            leading underscore marks the ones Otto reads rather than copies.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>my-site/</span><span class="tag">scaffold</span></figcaption>
+          <pre><code>my-site/
+├── .otto                 # marker
+├── config.yml            # site config
+├── assets/               # copied verbatim into _build/
+├── pages/                # AsciiDoc pages, output mirrors path
+├── _layouts/             # ERB layouts (.html.erb)
+├── _includes/            # ERB partials
+├── _data/                # YAML/JSON files exposed as site.data.*
+├── _posts/               # YYYY-MM-DD-slug.adoc
+└── _drafts/              # undated drafts (excluded by default)</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s6" aria-labelledby="h-s6">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">06</span>
+          <span class="meter" title="Part 1 of 3: Getting Otto running"><span class="vh">Part 1 of 3, Getting Otto running</span><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s6">Configuration</h2>
+          <p class="thesis">Site-wide settings live in <code>config.yml</code> at the project root.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>config.yml</span><span class="tag warn">defaults</span></figcaption>
+          <pre><code>title: My Otto Site
+description: Things I write
+url: https://example.com
+baseurl: ""
+
+permalink: /:year/:month/:day/:slug/
+
+collections:
+  recipes:
+    output: true</code></pre>
+        </figure>
+        <p>
+          The <code>permalink</code> setting accepts five tokens: <code>:year</code>,
+          <code>:month</code>, <code>:day</code>, <code>:slug</code>, and <code>:title</code>.
+          If a template ends in <code>/</code>, Otto writes <code>&lt;path&gt;/index.html</code>
+          and you get a pretty URL.
+        </p>
+      </div>
+    </section>
+
+    <!-- 07 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s7" aria-labelledby="h-s7">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">07</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s7">Pages and posts</h2>
+          <p class="thesis">
+            Both are AsciiDoc files with YAML front matter, and both go through the same
+            rendering pipeline. The difference is where they live and how you name them.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+
+        <h3 class="sub">Authoring a page</h3>
+        <p>
+          Pages live under <code>pages/</code>. The output path mirrors the source path,
+          so <code>pages/about.adoc</code> becomes <code>/about.html</code>.
+        </p>
+        <figure class="code">
+          <figcaption><span>pages/about.adoc</span><span class="tag">page</span></figcaption>
+          <pre><code>---
+layout: default
+title: About
+---
+= About
+
+This is the about page.</code></pre>
+        </figure>
+        <p>The <code>---</code> block is YAML front matter, and its values reach you two ways:</p>
+        <dl class="defs">
+          <dt>In the AsciiDoc body</dt>
+          <dd><code>{page_title}</code>, <code>{page_url}</code>, <code>{site_title}</code>, and the rest.</dd>
+          <dt>In an ERB layout</dt>
+          <dd><code>&lt;%= page.title %&gt;</code>, <code>&lt;%= site.title %&gt;</code>.</dd>
+        </dl>
+
+        <h3 class="sub">Authoring a post</h3>
+        <p>
+          Run <code>otto post "My First Post"</code> to scaffold a post. It creates
+          <code>_posts/YYYY-MM-DD-my-first-post.adoc</code> and fills in the front matter for you.
+        </p>
+        <p>Posts share the page pipeline, and they add three behaviors:</p>
+        <ul>
+          <li>Otto derives the date and the slug from the filename.</li>
+          <li>Every post appears in <code>site.posts</code>, sorted by date descending.</li>
+          <li>
+            <code>tags:</code> and <code>categories:</code> in front matter feed
+            <code>site.tags</code> and <code>site.categories</code>, which are hashes keyed
+            by tag or category.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 08 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s8" aria-labelledby="h-s8">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">08</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s8">Layouts and includes</h2>
+          <p class="thesis">
+            A layout wraps rendered AsciiDoc in HTML. A partial is a fragment you pull into
+            a layout. Both are ERB.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+
+        <h3 class="sub">Layouts</h3>
+        <p>
+          Layouts live in <code>_layouts/</code>. The default scaffold gives you
+          <code>_layouts/default.html.erb</code>.
+        </p>
+        <figure class="code">
+          <figcaption><span>_layouts/default.html.erb</span><span class="tag">layout</span></figcaption>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;&lt;title&gt;&lt;%= page.title %&gt;&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;&lt;%= content %&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </figure>
+        <p>Every layout is an ERB template with three locals:</p>
+        <dl class="defs">
+          <dt>content</dt>
+          <dd>The rendered AsciiDoc body of the page or post.</dd>
+          <dt>page</dt>
+          <dd>The page or post object, carrying its front matter, its URL, and so on.</dd>
+          <dt>site</dt>
+          <dd>The site config and data, including the title, the posts, and the collections.</dd>
+        </dl>
+        <p>Layouts can chain, because a layout may declare front matter of its own:</p>
+        <figure class="code">
+          <figcaption><span>_layouts/post.html.erb</span><span class="tag">chained layout</span></figcaption>
+          <pre><code>---
+layout: default
+---
+&lt;article&gt;&lt;%= content %&gt;&lt;/article&gt;</code></pre>
+        </figure>
+        <p>
+          So Otto wraps a page using <code>layout: post</code> in
+          <code>_layouts/post.html.erb</code>, then wraps that result in
+          <code>_layouts/default.html.erb</code>.
+        </p>
+
+        <h3 class="sub">Includes (partials)</h3>
+        <p>
+          Drop reusable HTML or ERB into <code>_includes/</code>. Then call
+          <code>&lt;%= partial 'name.html' %&gt;</code> from any layout, or from another partial.
+        </p>
+        <figure class="code">
+          <figcaption><span>_includes/</span><span class="tag">partials</span></figcaption>
+          <pre><code>_includes/
+  header.html
+  footer.html</code></pre>
+        </figure>
+        <p>Partials see the same <code>site</code>, <code>page</code>, and <code>content</code> as the calling layout.</p>
+      </div>
+    </section>
+
+    <!-- 09 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s9" aria-labelledby="h-s9">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">09</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s9">Data files</h2>
+          <p class="thesis">
+            Otto exposes anything in <code>_data/</code> as <code>site.data.&lt;filename&gt;</code>.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>_data/nav.yml</span><span class="tag">data</span></figcaption>
+          <pre><code>- title: Home
+  url: /
+- title: About
+  url: /about</code></pre>
+        </figure>
+        <figure class="code">
+          <figcaption><span>_includes/nav.html</span><span class="tag">usage</span></figcaption>
+          <pre><code>&lt;nav&gt;
+  &lt;% site.data.nav.each do |item| %&gt;
+    &lt;a href="&lt;%= item['url'] %&gt;"&gt;&lt;%= item['title'] %&gt;&lt;/a&gt;
+  &lt;% end %&gt;
+&lt;/nav&gt;</code></pre>
+        </figure>
+        <p>Otto reads both YAML and JSON.</p>
+      </div>
+    </section>
+
+    <!-- 10 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s10" aria-labelledby="h-s10">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">10</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s10">Collections</h2>
+          <p class="thesis">
+            A collection is a group of documents that is neither a page nor a post. Declare
+            it in <code>config.yml</code>, then create the matching directory.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>config.yml</span><span class="tag">collection</span></figcaption>
+          <pre><code>collections:
+  recipes:
+    output: true</code></pre>
+        </figure>
+        <p>
+          Files in <code>_recipes/*.adoc</code> become <code>site.recipes</code>, an array of items.
+          With <code>output: true</code> they render to <code>/recipes/&lt;slug&gt;.html</code>.
+          With <code>output: false</code> they are available to layouts, but Otto does not write
+          them to disk.
+        </p>
+      </div>
+    </section>
+
+    <!-- 11 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s11" aria-labelledby="h-s11">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">11</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s11">Permalinks</h2>
+          <p class="thesis">Set a URL on one document, or a default for every post.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <p>To customize one document, put <code>permalink</code> in its front matter:</p>
+        <figure class="code">
+          <figcaption><span>front matter</span><span class="tag">per document</span></figcaption>
+          <pre><code>---
+permalink: /custom/path.html
+---</code></pre>
+        </figure>
+        <p>To set a default for every post, put it in <code>config.yml</code>:</p>
+        <figure class="code">
+          <figcaption><span>config.yml</span><span class="tag">global default</span></figcaption>
+          <pre><code>permalink: /:year/:month/:day/:slug/</code></pre>
+        </figure>
+        <p>
+          A template ending in <code>/</code> produces a pretty URL, because Otto writes
+          <code>&lt;path&gt;/index.html</code> instead of a bare <code>.html</code> file.
+          Five tokens are available: <code>:year</code>, <code>:month</code>, <code>:day</code>,
+          <code>:slug</code>, and <code>:title</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 12 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s12" aria-labelledby="h-s12">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">12</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s12">Drafts</h2>
+          <p class="thesis">
+            Drafts live in <code>_drafts/&lt;slug&gt;.adoc</code>, with no date prefix on the filename.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <div class="callout">
+          <span class="label">Default</span>
+          <p>Otto excludes drafts from a build. Pass <code>--drafts</code> to include them.</p>
+        </div>
+        <figure class="code">
+          <figcaption><span>shell</span><span class="tag warn">opt in</span></figcaption>
+          <pre><code>otto build --drafts
+otto watch --drafts</code></pre>
+        </figure>
+        <p>
+          When you include them, drafts take today's date, which sorts them to the top of
+          <code>site.posts</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 13 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s13" aria-labelledby="h-s13">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">13</span>
+          <span class="meter" title="Part 2 of 3: Site conventions"><span class="vh">Part 2 of 3, Site conventions</span><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div>
+          <h2 id="h-s13">Health checks</h2>
+          <p class="thesis">One command tells you whether the project layout is intact.</p>
+        </div>
+      </div>
+      <div class="rung-body">
+        <figure class="code">
+          <figcaption><span>shell</span><span class="tag pass">check</span></figcaption>
+          <pre><code>otto doctor</code></pre>
+        </figure>
+        <p><code>otto doctor</code> verifies the project layout and reports any missing files.</p>
+      </div>
+    </section>
+
+    <!-- 14 ───────────────────────────────────────────────────────────── -->
+    <section class="rung" id="s14" aria-labelledby="h-s14">
+      <div class="rung-head">
+        <div class="rung-index">
+          <span class="num">14</span>
+          <span class="meter" title="Part 3 of 3: AsciiDoc"><span class="vh">Part 3 of 3, AsciiDoc</span><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        </div>
+        <div>
+          <h2 id="h-s14">AsciiDoc primer</h2>
+          <p class="thesis">
+            A working subset of AsciiDoc, enough to be productive. The full reference is at
+            <a href="https://docs.asciidoctor.org/asciidoc/latest/">docs.asciidoctor.org</a>.
+          </p>
+        </div>
+      </div>
+      <div class="rung-body">
+
+        <h3 class="sub">Document structure</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">structure</span></figcaption>
+          <pre><code>= Document title
+:author: Ada Lovelace
+:revdate: 2026-05-01
+
+== Section 1
+
+A paragraph.
+
+== Section 2
+
+Another paragraph.</code></pre>
+        </figure>
+        <p>
+          <code>= Title</code> is the document title, and <code>==</code>, <code>===</code>,
+          and deeper are subsections. An attribute below the title, in the form
+          <code>:key: value</code>, sets a document-wide variable.
+        </p>
+
+        <h3 class="sub">Paragraphs and text formatting</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">inline</span></figcaption>
+          <pre><code>A normal paragraph. *Bold*, _italic_, `monospace`, ~subscript~, ^superscript^.
+
+A second paragraph separated by a blank line.</code></pre>
+        </figure>
+
+        <h3 class="sub">Links</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">links</span></figcaption>
+          <pre><code>https://example.com[Example]
+link:about.html[About this site]</code></pre>
+        </figure>
+
+        <h3 class="sub">Lists</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">lists</span></figcaption>
+          <pre><code>* unordered
+* bullet
+** nested
+
+. ordered
+. one
+. two
+
+term:: definition
+another term:: another definition</code></pre>
+        </figure>
+
+        <h3 class="sub">Code blocks</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">source block</span></figcaption>
+          <pre><code>[source,ruby]
+----
+def hello
+  puts "world"
+end
+----</code></pre>
+        </figure>
+
+        <h3 class="sub">Admonitions</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag warn">admonitions</span></figcaption>
+          <pre><code>NOTE: A short note in line.
+
+[WARNING]
+====
+A longer warning block
+that spans multiple lines.
+====</code></pre>
+        </figure>
+        <p>
+          Five levels are available: <code>NOTE</code>, <code>TIP</code>,
+          <code>IMPORTANT</code>, <code>WARNING</code>, and <code>CAUTION</code>.
+        </p>
+
+        <h3 class="sub">Tables</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">tables</span></figcaption>
+          <pre><code>|===
+| Column 1 | Column 2
+
+| cell A1  | cell A2
+| cell B1  | cell B2
+|===</code></pre>
+        </figure>
+
+        <h3 class="sub">Images</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">images</span></figcaption>
+          <pre><code>image::pictures/cat.jpg[A cat, 400, 300]</code></pre>
+        </figure>
+        <p>The first argument is alt text, and the numbers are width and height.</p>
+
+        <h3 class="sub">Includes</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">includes</span></figcaption>
+          <pre><code>include::shared/disclaimer.adoc[]</code></pre>
+        </figure>
+        <p>
+          An AsciiDoc include pulls file content in at conversion time. Paths are relative
+          to the including file.
+        </p>
+
+        <h3 class="sub">Attributes in content</h3>
+        <p>Reference site and page metadata anywhere in the body:</p>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">attributes</span></figcaption>
+          <pre><code>This is {site_title}, written by {site_author}.
+You're reading "{page_title}" &#8212; see all posts at {site_url}/blog.</code></pre>
+        </figure>
+        <p>
+          Otto prefixes these keys with <code>site_</code>, for values from
+          <code>config.yml</code>, or <code>page_</code>, for values from the document's own
+          front matter.
+        </p>
+
+        <h3 class="sub">IDs and roles</h3>
+        <figure class="code">
+          <figcaption><span>adoc</span><span class="tag">ids and roles</span></figcaption>
+          <pre><code>[#main-section,role="lead"]
+== Hello</code></pre>
+        </figure>
+        <p>
+          That adds <code>id="main-section"</code> and <code>class="lead"</code> to the
+          rendered section.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-foot">
+    <ul>
+      <li><a href="https://github.com/tacoda/otto">Source on GitHub</a></li>
+      <li><a href="https://rubygems.org/gems/ottogen">ottogen on RubyGems</a></li>
+      <li><a href="https://docs.asciidoctor.org/asciidoc/latest/">AsciiDoc reference</a></li>
+      <li><a href="https://www.tacoda.dev/">tacoda.dev</a></li>
+    </ul>
+    <p class="provenance">Otto by Ian Johnson. MIT licensed.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── Theme toggle ──────────────────────────────────────────────────── */
+  var root = document.documentElement;
+  var btn = document.getElementById("theme-toggle");
+  var label = document.getElementById("theme-label");
+
+  function systemPrefersDark() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function activeTheme() {
+    var set = root.getAttribute("data-theme");
+    if (set === "light" || set === "dark") return set;
+    return systemPrefersDark() ? "dark" : "light";
+  }
+  function render() {
+    var dark = activeTheme() === "dark";
+    /* The button names the theme it switches to. */
+    label.textContent = dark ? "Light" : "Dark";
+    btn.setAttribute("aria-label", dark ? "Switch to the light theme" : "Switch to the dark theme");
+  }
+  btn.addEventListener("click", function () {
+    var next = activeTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("otto-theme", next); } catch (e) { /* storage blocked */ }
+    render();
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onChange = function () { render(); };
+    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
+    else if (mq.addListener) { mq.addListener(onChange); }
+  }
+  render();
+
+  /* ── In-page nav, without putting a hash in the URL ────────────────── */
+  var reduce = window.matchMedia
+    && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest("a[data-scroll]") : null;
+    if (!link) return;
+    var id = link.getAttribute("href").slice(1);
+    var target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    /* Move focus so keyboard and screen-reader users land where they clicked. */
+    var heading = target.querySelector("h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
+  });
+})();
+</script>
