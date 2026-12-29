@@ -1,0 +1,14 @@
+baseURL = "https://otto.tacoda.dev/"
+title = "Otto: AsciiDoc static site generator"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT"]
+disableHugoGeneratorInject = true
+
+[module]
+  [[module.imports]]
+    path = "github.com/tacoda/tacoda-hugo-theme"
+
+[params]
+  style = "letterpress"
+
+[security]
+  allowContent = ['^text/html$']
