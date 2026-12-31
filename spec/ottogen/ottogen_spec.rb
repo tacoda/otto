@@ -381,6 +381,57 @@ RSpec.describe Ottogen::Ottogen do
     end
   end
 
+  describe '.build assets' do
+    it 'copies the assets directory into _build/assets' do
+      in_otto_project do
+        File.write('assets/style.css', 'body {}')
+        File.write('pages/index.adoc', "= Index\n\nBody.\n")
+
+        capture_stdout { described_class.build }
+
+        expect(File.read('_build/assets/style.css')).to eq('body {}')
+      end
+    end
+
+    it 'does not nest assets inside _build/assets when building twice' do
+      in_otto_project do
+        File.write('assets/style.css', 'body {}')
+        File.write('pages/index.adoc', "= Index\n\nBody.\n")
+
+        capture_stdout { described_class.build }
+        capture_stdout { described_class.build }
+
+        expect(File.exist?('_build/assets/assets')).to be false
+        expect(File.read('_build/assets/style.css')).to eq('body {}')
+      end
+    end
+
+    it 'drops assets that were deleted from the source directory' do
+      in_otto_project do
+        File.write('assets/style.css', 'body {}')
+        File.write('pages/index.adoc', "= Index\n\nBody.\n")
+
+        capture_stdout { described_class.build }
+        FileUtils.rm('assets/style.css')
+        capture_stdout { described_class.build }
+
+        expect(File.exist?('_build/assets/style.css')).to be false
+      end
+    end
+
+    it 'builds a project that has no assets directory' do
+      in_otto_project do
+        FileUtils.rmdir('assets')
+        File.write('pages/index.adoc', "= Index\n\nBody.\n")
+
+        capture_stdout { described_class.build }
+
+        expect(File.read('_build/index.html')).to include('Body.')
+        expect(File.exist?('_build/assets')).to be false
+      end
+    end
+  end
+
   describe '.new_post' do
     it 'creates _posts/<date>-<slug>.adoc with title and date front matter' do
       in_otto_project do

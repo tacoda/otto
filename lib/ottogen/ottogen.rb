@@ -6,6 +6,7 @@ require 'fileutils'
 require 'listen'
 require 'webrick'
 
+require_relative 'assets'
 require_relative 'collection_item'
 require_relative 'config'
 require_relative 'layout'
@@ -44,7 +45,7 @@ module Ottogen
       error_if_not_otto_project
       config = load_config(drafts: drafts)
       FileUtils.mkdir_p(BUILD_DIR)
-      FileUtils.cp_r 'assets/', "#{BUILD_DIR}/assets"
+      Assets.sync(BUILD_DIR)
       documents_for(config).each { |doc| convert_document(doc, config) }
       puts '✅'
     end
